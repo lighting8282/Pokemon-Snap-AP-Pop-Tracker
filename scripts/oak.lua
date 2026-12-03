@@ -4,7 +4,7 @@
 -- item X" but "can you reach enough of the rest of the game", so they cannot
 -- be written as ordinary access rules:
 --
---   N Pokemon Photographed   AtLeast(N, <every base photo location>)
+--   N Pokemon Photographed   AtLeast(N, <one per species, Or over its courses>)
 --   X PKMN Report Score      a per-species score estimate, summed
 --
 -- Both are answered by asking each photo section whether it is currently in
@@ -36,10 +36,16 @@ local function reachable(id)
     return level >= AccessibilityLevel.Normal
 end
 
+-- Counts species, not photo locations: the apworld wraps a species found in
+-- several courses (Bulbasaur, Magikarp, Pikachu, Zubat) in one Or(), so
+-- Magikarp counts once however many of its six courses are reachable. The
+-- game's album works the same way.
 function oak_photo_count()
     local n = 0
-    for _, id in ipairs(OAK_PHOTO_IDS or {}) do
-        if reachable(id) then n = n + 1 end
+    for _, ids in ipairs(OAK_SPECIES or {}) do
+        for _, id in ipairs(ids) do
+            if reachable(id) then n = n + 1; break end
+        end
     end
     return n
 end
