@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "package_version": "1.8.0.3",
+      "download_url": "https://github.com/lighting8282/Pokemon-Snap-AP-Pop-Tracker/releases/download/v1.8.0.3/SnapTracker-1.8.0.3.zip",
+      "sha256": "ea8177e2e742d05528cdaa9bd24daef22fba48418a177e5c8d2299c3e5ee92a7",
+      "changelog": [
+        "Fixed: the 6/22/40 Pokemon Photographed checks counted Magikarp, Pikachu, Bulbasaur and Zubat once per course, so they could show in logic too early. Each species now counts once, matching the apworld."
+      ]
+    },
+    {
       "package_version": "1.8.0.2",
       "download_url": "https://github.com/lighting8282/Pokemon-Snap-AP-Pop-Tracker/releases/download/v1.8.0.2/SnapTracker-1.8.0.2.zip",
       "sha256": "ceaa366fb95c6fc63bb3ba84ab19c83cd9c317c492f91eda6b5571950cc4e2da",
